@@ -1707,7 +1707,26 @@
     // URL do Aplicativo da Web do Google Apps Script
     const TRACKER_URL = 'https://script.google.com/macros/s/AKfycbxQymy9p164zRXSejyK0n1q7RIOV7qcdD9kL9C4xK7rhGQJZaF6HrBK-ydsczinL1SXcA/exec';
 
-    const GOOGLE_FORM_URL = 'https://forms.gle/reSPVKvJZi4mK2Yk9';
+    // --- CONFIGURAÇÃO DO FORMULÁRIO DE AVALIAÇÃO (PRÉ-PREENCHIMENTO) ---
+    const GOOGLE_FORM_FALLBACK_URL = 'https://forms.gle/reSPVKvJZi4mK2Yk9';
+    // 1) Cole a URL longa do formulário (terminada em /viewform?usp=pp_url)
+    const GOOGLE_FORM_BASE_URL = 'https://docs.google.com/forms/d/e/1FAIpQLScxM9FGZR8RunK9iCXGbIRWfxRgmsKHJDVgjOkEeXHaWJ6qtg/viewform?usp=pp_url';
+    // 2) Cole o entry ID do campo "Nome da Empresa" (ex: 'entry.123456789')
+    const GOOGLE_FORM_EMPRESA_ENTRY = 'entry.12717515';
+
+    function getAvaliarFormUrl(nomeEmpresa) {
+        const empresaLimpa = String(nomeEmpresa || '').trim();
+        if (
+            !GOOGLE_FORM_BASE_URL ||
+            GOOGLE_FORM_BASE_URL.startsWith('COLE_AQUI') ||
+            !GOOGLE_FORM_EMPRESA_ENTRY ||
+            GOOGLE_FORM_EMPRESA_ENTRY === 'entry.XXXXXXXXX'
+        ) {
+            return GOOGLE_FORM_FALLBACK_URL;
+        }
+        const separador = GOOGLE_FORM_BASE_URL.includes('?') ? '&' : '?';
+        return `${GOOGLE_FORM_BASE_URL}${separador}${encodeURIComponent(GOOGLE_FORM_EMPRESA_ENTRY)}=${encodeURIComponent(empresaLimpa)}`;
+    }
 
     // --- CONFIGURAÇÃO DO PIX DE DOAÇÃO ---
     const CHAVE_PIX_RECEPTOR = "matheuzzu@hotmail.com";
@@ -2275,6 +2294,7 @@
         const instagramUrl = formatInstagramUrl(biz.Instagram);
         const websiteUrl = formatWebsiteUrl(biz.Site);
         const shareUrl = getShareWhatsappUrl(biz);
+        const avaliarUrl = getAvaliarFormUrl(biz.Nome);
 
         const safeId = escapeJsSingleQuote(biz.id || '');
         const safeName = escapeJsSingleQuote(biz.Nome || '');
@@ -2291,7 +2311,7 @@
             : '';
 
         const btnIndicar = `<a href="${shareUrl}" target="_blank" rel="noopener" class="btn btn-share" onclick="handleCardClickById('${safeId}','${safeName}','indicar','${safeOrigem}')">📲 Indicar</a>`;
-        const btnAvaliar = `<a href="${GOOGLE_FORM_URL}" target="_blank" rel="noopener" class="btn btn-rate" onclick="handleCardClickById('${safeId}','${safeName}','avaliar','${safeOrigem}')">⭐ Avaliar</a>`;
+        const btnAvaliar = `<a href="${avaliarUrl}" target="_blank" rel="noopener" class="btn btn-rate" onclick="handleCardClickById('${safeId}','${safeName}','avaliar','${safeOrigem}')">⭐ Avaliar</a>`;
 
         const socialRow = (btnWhatsapp || btnInstagram || btnSite)
             ? `<div class="social-actions">${btnWhatsapp}${btnInstagram}${btnSite}</div>`
