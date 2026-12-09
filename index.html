@@ -200,15 +200,15 @@
             color: var(--primary-hover);
         }
 
-        /* --- MODAIS (AVALIAÇÕES, DOAÇÃO, INSTALAÇÃO E RAIO-X) --- */
+        /* --- MODAIS (CONSULTORIA, AVALIAÇÕES, DOAÇÃO, INSTALAÇÃO E RAIO-X) --- */
         .modal-overlay {
             position: fixed;
             top: 0;
             left: 0;
             width: 100vw;
             height: 100vh;
-            background: rgba(15, 23, 42, 0.6);
-            backdrop-filter: blur(2px);
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(3px);
             display: flex;
             justify-content: center;
             align-items: center;
@@ -216,7 +216,7 @@
             padding: 14px;
             opacity: 0;
             pointer-events: none;
-            transition: opacity 0.2s ease;
+            transition: opacity 0.25s ease;
         }
 
         .modal-overlay.active {
@@ -229,12 +229,12 @@
             width: 100%;
             max-width: 440px;
             border-radius: 16px;
-            box-shadow: 0 20px 35px -10px rgba(15, 23, 42, 0.28);
+            box-shadow: 0 20px 35px -10px rgba(15, 23, 42, 0.3);
             display: flex;
             flex-direction: column;
-            max-height: 88vh;
+            max-height: 90vh;
             overflow: hidden;
-            animation: modalScale 0.2s ease;
+            animation: modalScale 0.25s ease;
         }
 
         .modal-content.modal-lg {
@@ -242,8 +242,8 @@
         }
 
         @keyframes modalScale {
-            from { transform: scale(0.95); }
-            to { transform: scale(1); }
+            from { transform: scale(0.94) translateY(8px); }
+            to { transform: scale(1) translateY(0); }
         }
 
         .modal-header {
@@ -290,6 +290,177 @@
             display: flex;
             flex-direction: column;
             gap: 14px;
+        }
+
+        /* --- ESTILOS DO POPUP DE CONSULTORIA BPL (BOAS-VINDAS) --- */
+        .consultoria-modal-card {
+            max-width: 430px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.5);
+        }
+
+        .consultoria-hero {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
+            color: #ffffff;
+            padding: 22px 20px 20px 20px;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .consultoria-hero::before {
+            content: '';
+            position: absolute;
+            top: -40px;
+            right: -40px;
+            width: 130px;
+            height: 130px;
+            background: radial-gradient(circle, rgba(250, 204, 21, 0.22) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .consultoria-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(250, 204, 21, 0.18);
+            border: 1px solid rgba(250, 204, 21, 0.45);
+            color: #fde047;
+            font-size: 0.68rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+
+        .consultoria-hero h2 {
+            font-size: 1.25rem;
+            line-height: 1.28;
+            font-weight: 800;
+            margin-bottom: 8px;
+            color: #ffffff;
+        }
+
+        .consultoria-hero h2 span {
+            color: #fde047;
+        }
+
+        .consultoria-hero p {
+            font-size: 0.82rem;
+            line-height: 1.45;
+            color: #dbeafe;
+        }
+
+        .consultoria-body {
+            padding: 16px 18px 18px 18px;
+            background: #ffffff;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .consultoria-benefits {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .consultoria-benefit-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 9px 11px;
+        }
+
+        .consultoria-benefit-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background: #eff6ff;
+            color: #1d4ed8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .consultoria-benefit-text strong {
+            display: block;
+            font-size: 0.8rem;
+            color: #0f172a;
+            margin-bottom: 1px;
+        }
+
+        .consultoria-benefit-text span {
+            display: block;
+            font-size: 0.74rem;
+            color: #64748b;
+            line-height: 1.35;
+        }
+
+        .consultoria-footer-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding-top: 4px;
+            border-top: 1px solid #f1f5f9;
+        }
+
+        .btn-consultoria-cta {
+            width: 100%;
+            background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+            color: #ffffff;
+            border: none;
+            border-radius: 11px;
+            padding: 12px 16px;
+            font-size: 0.88rem;
+            font-weight: 800;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 6px 15px rgba(22, 163, 74, 0.3);
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+
+        .btn-consultoria-cta:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 18px rgba(22, 163, 74, 0.38);
+        }
+
+        .btn-consultoria-cta:active {
+            transform: scale(0.98);
+        }
+
+        .btn-consultoria-skip {
+            width: 100%;
+            background: #f1f5f9;
+            color: #475569;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all 0.15s;
+        }
+
+        .btn-consultoria-skip:hover {
+            background: #e2e8f0;
+            color: #1e293b;
         }
 
         .review-item {
@@ -1233,6 +1404,65 @@
         </footer>
     </div>
 
+    <!-- POPUP DE BOAS-VINDAS: CONSULTORIA BPL -->
+    <div id="consultoriaModal" class="modal-overlay active" onclick="fecharModalConsultoria(event)">
+        <div class="modal-content consultoria-modal-card" onclick="event.stopPropagation()">
+            <div class="consultoria-hero">
+                <div class="consultoria-badge">
+                    <i class="fa-solid fa-chart-line"></i> Consultoria Empresarial BPL
+                </div>
+                <h2>Quer aumentar o <span>lucro</span> e organizar sua empresa?</h2>
+                <p>Transforme a gestão do seu negócio com processos claros, controle financeiro inteligente e decisões estratégicas.</p>
+            </div>
+
+            <div class="consultoria-body">
+                <div class="consultoria-benefits">
+                    <div class="consultoria-benefit-item">
+                        <div class="consultoria-benefit-icon">
+                            <i class="fa-solid fa-sack-dollar"></i>
+                        </div>
+                        <div class="consultoria-benefit-text">
+                            <strong>Mais Lucro & Precificação Certa</strong>
+                            <span>Identifique gargalos de custos, ajuste margens e aumente a rentabilidade real do seu negócio.</span>
+                        </div>
+                    </div>
+
+                    <div class="consultoria-benefit-item">
+                        <div class="consultoria-benefit-icon">
+                            <i class="fa-solid fa-sitemap"></i>
+                        </div>
+                        <div class="consultoria-benefit-text">
+                            <strong>Organização & Controle de Rotinas</strong>
+                            <span>Estruture planilhas, fluxo de caixa e processos para a empresa funcionar sem depender só de você.</span>
+                        </div>
+                    </div>
+
+                    <div class="consultoria-benefit-item">
+                        <div class="consultoria-benefit-icon">
+                            <i class="fa-solid fa-compass"></i>
+                        </div>
+                        <div class="consultoria-benefit-text">
+                            <strong>Plano de Ação Sob Medida</strong>
+                            <span>Diagnóstico prático e acompanhamento direto para pequenos e médios negócios locais crescerem.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="consultoria-footer-actions">
+                    <a href="https://wa.me/5585987804628?text=Ol%C3%A1!%20Vi%20o%20aviso%20no%20app%20BPL%20-%20Neg%C3%B3cios%20Locais%20e%20gostaria%20de%20conhecer%20os%20servi%C3%A7os%20da%20Consultoria%20BPL%20para%20melhorar%20o%20lucro%20e%20a%20organiza%C3%A7%C3%A3o%20da%20minha%20empresa." 
+                       target="_blank" 
+                       rel="noopener noreferrer" 
+                       class="btn-consultoria-cta">
+                        <i class="fa-brands fa-whatsapp" style="font-size: 1.1rem;"></i> Conheça a consultoria BPL
+                    </a>
+                    <button type="button" class="btn-consultoria-skip" onclick="fecharModalConsultoriaDirect()">
+                        Seguir para o site <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- MODAL RAIO-X DE CLIQUES (ADMIN) -->
     <div id="adminModal" class="modal-overlay" onclick="fecharModalAdmin(event)">
         <div class="modal-content modal-lg" onclick="event.stopPropagation()">
@@ -1439,6 +1669,18 @@
         event.preventDefault();
     });
 
+    // --- CONTROLE DO POPUP DE CONSULTORIA BPL (ABERTURA DO APP) ---
+    function fecharModalConsultoriaDirect() {
+        const modal = document.getElementById('consultoriaModal');
+        if (modal) modal.classList.remove('active');
+    }
+
+    function fecharModalConsultoria(event) {
+        if (event.target.id === 'consultoriaModal') {
+            fecharModalConsultoriaDirect();
+        }
+    }
+
     // --- CAPTURA DO PROMPT NATIVO DE INSTALAÇÃO (PWA) ---
     let deferredInstallPrompt = null;
     window.addEventListener('beforeinstallprompt', (e) => {
@@ -1462,7 +1704,7 @@
     const BIZ_SHEET_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?sheet=Negocios&tqx=out:json`;
     const REVIEWS_SHEET_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?sheet=Avaliacoes&tqx=out:json`;
 
-    // Cole aqui a URL do seu Aplicativo da Web do Google Apps Script
+    // URL do Aplicativo da Web do Google Apps Script
     const TRACKER_URL = 'https://script.google.com/macros/s/AKfycbxQymy9p164zRXSejyK0n1q7RIOV7qcdD9kL9C4xK7rhGQJZaF6HrBK-ydsczinL1SXcA/exec';
 
     const GOOGLE_FORM_URL = 'https://forms.gle/reSPVKvJZi4mK2Yk9';
